@@ -15,6 +15,9 @@ public float maxfall = -24f;
    public float checkRadius = 0.15f;
    public LayerMask groundLayer;
 
+   public SpriteRenderer sprite;
+   public Animator anim;
+
    private Rigidbody2D rb;
    private float moveX;
    private bool onGround;
@@ -23,6 +26,9 @@ public float maxfall = -24f;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        if(sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
+        if(anim == null) anim = GetComponentInChildren<Animator>();
     }
     void Update()
     {
@@ -45,14 +51,17 @@ public float maxfall = -24f;
 
         bool jumpPressed = 
 
-        Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
+            Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
 
 jumpHeld = 
-Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
+Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
         if(jumpPressed && onGround)
         {
             Jump();
         }
+
+        FlipSprite();
+        UpdateAnim();
     }
 
     void FixedUpdate()
@@ -81,6 +90,23 @@ Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.U
         
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jump);
         
+    }
+
+void FlipSprite()
+    {
+        if(sprite == null) return;
+
+        if(moveX > 0f) 
+        sprite.flipX = true;
+        else if(moveX < 0f) 
+        sprite.flipX = false;
+    }
+
+    void UpdateAnim()
+    {
+        if(anim == null) return;
+        anim.SetFloat("speed", Mathf.Abs(moveX));
+        anim.SetBool("grounded", onGround);
     }
 
     void OnDrawGizmos()
