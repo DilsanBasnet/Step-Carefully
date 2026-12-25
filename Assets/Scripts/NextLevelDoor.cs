@@ -7,16 +7,24 @@ public class NextLevelDoor : MonoBehaviour
    [SerializeField] private string playerTag = "Player";
    [SerializeField] private Animator animator;
    [SerializeField] private string closeTriggerName = "Close";
-    [SerializeField] private float loadDelay = 0.4f;
+   [SerializeField] private AudioClip doorSound;
+    [SerializeField] private float loadDelay = 0.75f;
    [SerializeField] private bool useNextBuildIndex = true;
    [SerializeField] private string nextSceneName = "";
 
    private bool triggered;
+   private AudioSource audioSource;
 
     private void Awake()
     {
         if(animator == null) 
          animator = GetComponent<Animator>();
+        
+        audioSource = GetComponent<AudioSource>();
+        if(audioSource == null) 
+           audioSource = gameObject.AddComponent<AudioSource>();
+        
+        audioSource.playOnAwake = false;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -28,6 +36,9 @@ public class NextLevelDoor : MonoBehaviour
 
     private IEnumerator CloseAndLoad()
     {
+        if(doorSound != null && audioSource != null)
+           audioSource.PlayOneShot(doorSound);
+           
         if (animator != null && !string.IsNullOrEmpty(closeTriggerName))
           animator.SetTrigger(closeTriggerName);
 
@@ -56,6 +67,8 @@ public class NextLevelDoor : MonoBehaviour
             if(current.CompareTag(playerTag)) return true;
            current = current.parent;
         }
+        
         return false;
+
     }
 }
