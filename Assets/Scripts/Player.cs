@@ -18,7 +18,10 @@ public float maxfall = -24f;
    public SpriteRenderer sprite;
    public Animator anim;
 
+   public AudioClip jumpSfx;
+
    private Rigidbody2D rb;
+   private AudioSource audioSource;
    private float moveX;
    private bool onGround;
    private bool jumpHeld;
@@ -26,6 +29,9 @@ public float maxfall = -24f;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+         audioSource = GetComponent<AudioSource>();
+         if(audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+         audioSource.playOnAwake = false;
 
         if(sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
         if(anim == null) anim = GetComponentInChildren<Animator>();
@@ -89,6 +95,9 @@ Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
     {
         
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jump);
+
+        if(jumpSfx != null && audioSource != null)
+            audioSource.PlayOneShot(jumpSfx);
         
     }
 

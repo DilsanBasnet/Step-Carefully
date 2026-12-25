@@ -11,14 +11,22 @@ public class PlayerDeath : MonoBehaviour
    public CameraShake cameraShake;
    public SpriteRenderer sprite;
 
+   public AudioClip deathSfx;
+
    private Rigidbody2D rb;
    private Player playerMovement;
+
+   private AudioSource audioSource;
    private bool isDead = false;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         playerMovement = GetComponent<Player>();
+
+        audioSource = GetComponent<AudioSource>();
+        if(audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
 
         if(cameraShake == null && Camera.main != null) 
            cameraShake = Camera.main.GetComponent<CameraShake>();
@@ -43,6 +51,9 @@ public class PlayerDeath : MonoBehaviour
     IEnumerator DieRoutine()
     {
         isDead = true;
+
+        if(deathSfx != null && audioSource != null) 
+           audioSource.PlayOneShot(deathSfx);
 
         if(cameraShake != null)
             cameraShake.Shake();

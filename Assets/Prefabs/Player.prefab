@@ -278,8 +278,9 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  sprite: {fileID: 0}
-  anim: {fileID: 0}
+  sprite: {fileID: 976419078403391748}
+  anim: {fileID: 2398525565608824993}
+  jumpSfx: {fileID: 8300000, guid: bfdbc1442d2a15740b7bf936f2616fde, type: 3}
 --- !u!114 &4893736910037419609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,3 +298,4 @@ MonoBehaviour:
   reloadScene: 1
   cameraShake: {fileID: 0}
   sprite: {fileID: 976419078403391748}
+  deathSfx: {fileID: 8300000, guid: 99e578342d499c14aa638df7f9b6508a, type: 3}
