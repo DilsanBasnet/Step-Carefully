@@ -270,7 +270,7 @@ MonoBehaviour:
   speed: 8
   jump: 6
   reverse: 0
-  fallSpeed: 20
+  fallSpeed: 25
   shortjumpcut: 2.2
   maxfall: -24
   groundCheck: {fileID: 8311718972641047820}
