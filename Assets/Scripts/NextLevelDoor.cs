@@ -12,6 +12,9 @@ public class NextLevelDoor : MonoBehaviour
    [SerializeField] private bool useNextBuildIndex = true;
    [SerializeField] private string nextSceneName = "";
 
+   [SerializeField] private int currentLevelNumber = 1;
+   [SerializeField] private bool unlockNextLevelOnExit = true;
+
    private bool triggered;
    private AudioSource audioSource;
 
@@ -44,6 +47,9 @@ public class NextLevelDoor : MonoBehaviour
 
         if(loadDelay > 0f) 
           yield return new WaitForSeconds(loadDelay);
+
+        if(unlockNextLevelOnExit) 
+            LevelSelectController.UnlockLevel(currentLevelNumber + 1);
         
         if(useNextBuildIndex)
         {
