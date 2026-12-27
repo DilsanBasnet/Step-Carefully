@@ -15,6 +15,8 @@ public class LevelSelectController : MonoBehaviour
    [SerializeField] private string sceneNamePrefix = "Level";
    [SerializeField] private int startingLevelNumber = 1;
 
+   [SerializeField] private string mainMenuSceneName = "Home MainMenu";
+
    [SerializeField] private Color unlockedColor = Color.white;
    [SerializeField] private Color lockedColor = new Color(0.45f, 0.45f, 0.45f, 0.75f);
    [SerializeField] private List<GameObject> lockIcons = new List<GameObject>();
@@ -56,6 +58,13 @@ public class LevelSelectController : MonoBehaviour
         if(levelPanel2 != null) levelPanel2.SetActive(true);
     }
 
+    public void BackToMainMenu()
+    {
+        if(isLoadingScene || string.IsNullOrWhiteSpace(mainMenuSceneName)) return;
+
+        isLoadingScene = true;
+        StartCoroutine(PlaySfxAndLoadScene(mainMenuSceneName));
+    }
     public void RefreshLevelButtons()
     {
         int highestUnlocked = PlayerPrefs.GetInt(UnlockedLevelKey, 1);
@@ -105,6 +114,18 @@ public class LevelSelectController : MonoBehaviour
 
         string prefix = string.IsNullOrWhiteSpace(sceneNamePrefix) ? "Level" : sceneNamePrefix.Trim();
         SceneManager.LoadScene($"{prefix} {levelNumber}");
+    }
+
+    private IEnumerator PlaySfxAndLoadScene(string sceneName)
+    {
+        PlayClickSound();
+        float delay = buttonClickSfx != null ? Mathf.Max(0f, clickLoadDelay) : 0f;
+
+        if(delay > 0f) 
+           yield return new WaitForSeconds(delay);
+        
+        SceneManager.LoadScene(sceneName);
+           
     }
 
     public void PlayClickSound()

@@ -268,7 +268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   speed: 8
-  jump: 6
+  jump: 4.5
   reverse: 0
   fallSpeed: 25
   shortjumpcut: 2.2
