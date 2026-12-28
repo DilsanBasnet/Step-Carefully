@@ -2377,7 +2377,7 @@ PrefabInstance:
       objectReference: {fileID: 2000792516}
     - target: {fileID: 1562028562485816570, guid: 04f3ccdec4eb8a24f89bfd8bf4bb274a, type: 3}
       propertyPath: offset.x
-      value: -2
+      value: -1.7
       objectReference: {fileID: 0}
     - target: {fileID: 1562028562485816570, guid: 04f3ccdec4eb8a24f89bfd8bf4bb274a, type: 3}
       propertyPath: offset.y
