@@ -3112,11 +3112,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2448269246854697815, guid: 76781ce5253c2aa45b8b58e93e879499, type: 3}
       propertyPath: m_text
-      value: level 13
+      value: level 14
       objectReference: {fileID: 0}
     - target: {fileID: 4322598091438295820, guid: 76781ce5253c2aa45b8b58e93e879499, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -87
+      value: -71
       objectReference: {fileID: 0}
     - target: {fileID: 5460454105364043826, guid: 76781ce5253c2aa45b8b58e93e879499, type: 3}
       propertyPath: m_Pivot.x
@@ -3200,7 +3200,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7734479826042137697, guid: 76781ce5253c2aa45b8b58e93e879499, type: 3}
       propertyPath: m_text
-      value: pLATFORMS
+      value: CONTROLS
       objectReference: {fileID: 0}
     - target: {fileID: 9007223112490251052, guid: 76781ce5253c2aa45b8b58e93e879499, type: 3}
       propertyPath: m_Name
@@ -3285,11 +3285,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2228647081109253135, guid: ca88b1a477d3ae64ebff8e7f8e6a8f54, type: 3}
       propertyPath: nextSceneName
-      value: Level 14
+      value: Level 15
       objectReference: {fileID: 0}
     - target: {fileID: 2228647081109253135, guid: ca88b1a477d3ae64ebff8e7f8e6a8f54, type: 3}
       propertyPath: currentLevelNumber
-      value: 13
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 3391242853314737297, guid: ca88b1a477d3ae64ebff8e7f8e6a8f54, type: 3}
       propertyPath: m_LocalPosition.x

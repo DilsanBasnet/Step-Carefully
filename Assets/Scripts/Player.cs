@@ -26,6 +26,15 @@ public float maxfall = -24f;
    private bool onGround;
    private bool jumpHeld;
 
+   private InverseControls inverseControls;
+
+
+   private void Awake()
+    {
+        inverseControls = GetComponent<InverseControls>();
+    }
+
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -38,37 +47,32 @@ public float maxfall = -24f;
     }
     void Update()
     {
-         moveX = 0f;
+        moveX = inverseControls != null ? inverseControls.GetHorizontalInput() : Input.GetAxisRaw("Horizontal");
 
-         if(Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
-         moveX = -1f;
+      if(reverse) 
+         moveX = -moveX;
 
-
-        if(Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
-        moveX = 1f;
-
-        if(reverse)
-    
-            moveX = -moveX;
-
-            if(groundCheck != null) 
-
+      if(groundCheck != null) 
         onGround = Physics2D.OverlapCircle(groundCheck.position, checkRadius, groundLayer);
+        
+        bool jumpPressed = Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
+    jumpHeld = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
 
-        bool jumpPressed = 
-
-            Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
-
-jumpHeld = 
-Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
-        if(jumpPressed && onGround)
+    if(jumpPressed && onGround)
         {
             Jump();
         }
 
         FlipSprite();
         UpdateAnim();
+
+        if(inverseControls != null) 
+           inverseControls.ApplyFacing(moveX);
+
     }
+
+    
+    
 
     void FixedUpdate()
     {
