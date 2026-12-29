@@ -3,11 +3,24 @@ using UnityEngine;
 public class InverseControlZone : MonoBehaviour
 {
     [SerializeField] private string playerTag = "Player";
-    [SerializeField] private float shakeDuration = 0.12f;
-    [SerializeField] private float shakeMagnitude = 0.06f;
-    [SerializeField] private bool shakeOnExit = false;
+    [SerializeField] private float shakeDuration = 0.18f;
+    [SerializeField] private float shakeMagnitude = 0.14f;
+    [SerializeField] private bool shakeOnExit = true;
+    [SerializeField] private AudioClip triggerSfx;
+    [SerializeField] private bool playSfxOnExit = false;
+    [Range(0f, 1f)] [SerializeField] private float sfxVolume = 1f;
+    private AudioSource audioSource;
 
-    private void Reset()
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+        if(audioSource == null) 
+           audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 0f;
+    }
+ private void Reset()
     {
         BoxCollider2D box = GetComponent<BoxCollider2D>(); 
         box.isTrigger = true;
@@ -18,6 +31,7 @@ public class InverseControlZone : MonoBehaviour
         InverseControls controls = FindPlayerInverseControls(other);
         if(controls == null) return;
 
+        PlayTriggerSfx();
         controls.EnterInverseZone(shakeDuration, shakeMagnitude);
     }
 
@@ -28,11 +42,19 @@ public class InverseControlZone : MonoBehaviour
 
         controls.ExitInverseZone();
 
+        if(playSfxOnExit)
+           PlayTriggerSfx();
+
         if(shakeOnExit) 
-          controls.TriggerMicroShake(shakeDuration * 0.7f, shakeMagnitude * 0.6f);
+          controls.TriggerMicroShake(shakeDuration * 0.75f, shakeMagnitude * 0.6f);
         
     }
 
+private void PlayTriggerSfx()
+    {
+        if(triggerSfx != null && audioSource != null) 
+        audioSource.PlayOneShot(triggerSfx, sfxVolume);
+    }
     private InverseControls FindPlayerInverseControls(Collider2D other)
     {
         if(other.CompareTag(playerTag)) 

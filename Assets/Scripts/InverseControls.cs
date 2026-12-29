@@ -9,12 +9,17 @@ public class InverseControls : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Transform flipTarget;
 
+    [SerializeField] private float inputSmoothTime = 0.04f;
+
     [SerializeField] private Transform cameraTarget;
-    [SerializeField] private float shakeDuration = 0.12f;
-    [SerializeField] private float shakeMagnitude = 0.06f;
+    [SerializeField] private float shakeDuration = 0.18f;
+    [SerializeField] private float shakeMagnitude = 0.14f;
 
     private int activeZoneCount;
     private float baseScaleX = 1f;
+    private float smoothedInput;
+    private float inputVelocity;
+    private Vector3 appliedShakeOffset;
     private Coroutine shakeRoutine;
 
     public bool IsInverted => enabled && (forceInvert || activeZoneCount > 0);
@@ -39,6 +44,15 @@ public class InverseControls : MonoBehaviour
     {
         activeZoneCount = 0;
         forceInvert = false;
+        smoothedInput = 0f;
+        inputVelocity = 0f;
+        ClearShakeOffset();
+        
+    }
+
+    private void LateUpdate()
+    {
+        ClearShakeOffset();
     }
 
     public void EnterInverseZone(float duration = -1f, float magnitude = -1f)
@@ -57,13 +71,26 @@ public class InverseControls : MonoBehaviour
     public float GetHorizontalInput()
     {
         float raw = Input.GetAxisRaw("Horizontal");
-        if(!IsInverted) return raw;
-        return -raw;
+        float target = IsInverted ? - raw : raw;
+
+        if(inputSmoothTime > 0f)
+        {
+            smoothedInput = Mathf.SmoothDamp(smoothedInput, target, ref inputVelocity, inputSmoothTime);
+
+            if(Mathf.Abs(target) < 0.01f && Mathf.Abs(smoothedInput) < 0.02f)
+            {
+                smoothedInput = 0f;
+                inputVelocity = 0f;
+            }
+            return smoothedInput;
+        }
+
+        return target;
     }
 
     public void ApplyFacing(float moveDirection)
     {
-        if(Mathf.Approximately(moveDirection, 0f)) return;
+        if(Mathf.Abs(moveDirection) < 0.05f) return;
 
         bool faceRight = moveDirection > 0f;
 
@@ -101,12 +128,23 @@ public class InverseControls : MonoBehaviour
             float offsetX = Random.Range(-1f, 1f) * magnitude * damper;
             float offsetY = Random.Range(-1f, 1f) * magnitude * damper;
 
-            cameraTarget.localPosition = originalLocalPos + new Vector3(offsetX, offsetY, 0f);
+            ClearShakeOffset();
+            appliedShakeOffset = new Vector3(offsetX, offsetY, 0f);
+            cameraTarget.localPosition += appliedShakeOffset;
 
             yield return null;
         }
 
         cameraTarget.localPosition = originalLocalPos;
         shakeRoutine = null;
+    }
+
+private void ClearShakeOffset()
+    {
+        if(cameraTarget != null && appliedShakeOffset != Vector3.zero)
+        {
+            cameraTarget.localPosition -= appliedShakeOffset;
+            appliedShakeOffset = Vector3.zero;
+        }
     }
 }
