@@ -55,6 +55,18 @@ public class InverseControls : MonoBehaviour
         ClearShakeOffset();
     }
 
+    public void SetForceInvert(bool inverted)
+    {
+        if(!enabled) return;
+        forceInvert = inverted;
+    }
+
+    public void ToggleForceInvert()
+    {
+        if(!enabled) return;
+        forceInvert = !forceInvert;
+    }
+
     public void EnterInverseZone(float duration = -1f, float magnitude = -1f)
     {
         if(!enabled) return;
@@ -119,7 +131,6 @@ public class InverseControls : MonoBehaviour
     private IEnumerator MicroShakeRoutine(float duration, float magnitude)
     {
         float elapsed = 0f;
-        Vector3 originalLocalPos = cameraTarget.localPosition;
 
         while(elapsed < duration)
         {
@@ -135,7 +146,7 @@ public class InverseControls : MonoBehaviour
             yield return null;
         }
 
-        cameraTarget.localPosition = originalLocalPos;
+        ClearShakeOffset();
         shakeRoutine = null;
     }
 
