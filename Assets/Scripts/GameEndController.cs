@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameEndController : MonoBehaviour
 {
@@ -8,11 +9,15 @@ public class GameEndController : MonoBehaviour
     [SerializeField] private AudioClip buttonClickSfx;
     [SerializeField] private float clickActionDelay = 0.15f;
 
+    [SerializeField] private Button returnButton;
+    [SerializeField] private Button exitButton;
+
     private AudioSource audioSource;
     private bool isBusy;
 
     private void Awake()
     {
+        Debug.Log("GameEndController Awake");
         audioSource = GetComponent<AudioSource>();
         if(audioSource == null) 
           audioSource = gameObject.AddComponent<AudioSource>();
@@ -20,6 +25,17 @@ public class GameEndController : MonoBehaviour
         audioSource.playOnAwake = false;
         audioSource.spatialBlend = 0f;
         Time.timeScale = 1f;
+
+        if(returnButton != null)
+        {
+            returnButton.onClick.RemoveListener(ReturnToMainMenu);
+            returnButton.onClick.AddListener(ReturnToMainMenu);
+        }
+        if(exitButton != null)
+        {
+            exitButton.onClick.RemoveListener(ExitGame);
+            exitButton.onClick.AddListener(ExitGame);
+        }
     }
 
     public void ReturnToMainMenu()
@@ -41,8 +57,15 @@ public class GameEndController : MonoBehaviour
 
         if(buttonClickSfx != null && clickActionDelay > 0f) 
          yield return new WaitForSecondsRealtime(clickActionDelay);
-
-        SceneManager.LoadScene(mainMenuSceneName);
+        
+        if(Application.CanStreamedLevelBeLoaded(mainMenuSceneName))
+        {
+            SceneManager.LoadScene(mainMenuSceneName);
+        }
+        else
+        {
+            isBusy = false;
+        }
     }
 
     private IEnumerator PlaySfxAndQuit()
