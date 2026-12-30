@@ -15,6 +15,9 @@ public class NextLevelDoor : MonoBehaviour
    [SerializeField] private int currentLevelNumber = 1;
    [SerializeField] private bool unlockNextLevelOnExit = true;
 
+   [SerializeField] private int finalLevelNumber = 20;
+   [SerializeField] private string gameEndSceneName = "GameEndScene";
+
    private bool triggered;
    private AudioSource audioSource;
 
@@ -48,14 +51,25 @@ public class NextLevelDoor : MonoBehaviour
         if(loadDelay > 0f) 
           yield return new WaitForSeconds(loadDelay);
 
-        if(unlockNextLevelOnExit) 
+          bool isFinalLevel = currentLevelNumber >= finalLevelNumber;
+
+          if(unlockNextLevelOnExit && !isFinalLevel) 
             LevelSelectController.UnlockLevel(currentLevelNumber + 1);
+
+            if(isFinalLevel && !string.IsNullOrWhiteSpace(gameEndSceneName))
+        {
+            SceneManager.LoadScene(gameEndSceneName);
+            yield break;
+        }
+
         
         if(useNextBuildIndex)
         {
             int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
             if (nextIndex < SceneManager.sceneCountInBuildSettings) 
               SceneManager.LoadScene(nextIndex);
+            else if (!string.IsNullOrWhiteSpace(gameEndSceneName))
+              SceneManager.LoadScene(gameEndSceneName);
         }
         else if (!string.IsNullOrEmpty(nextSceneName))
         {
