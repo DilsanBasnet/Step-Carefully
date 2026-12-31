@@ -2433,7 +2433,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2228647081109253135, guid: ca88b1a477d3ae64ebff8e7f8e6a8f54, type: 3}
       propertyPath: nextSceneName
-      value: 
+      value: Level 21
       objectReference: {fileID: 0}
     - target: {fileID: 2228647081109253135, guid: ca88b1a477d3ae64ebff8e7f8e6a8f54, type: 3}
       propertyPath: useNextBuildIndex

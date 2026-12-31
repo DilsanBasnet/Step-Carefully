@@ -167,6 +167,10 @@ MonoBehaviour:
   loadDelay: 0.5
   useNextBuildIndex: 1
   nextSceneName: Level 2
+  currentLevelNumber: 1
+  unlockNextLevelOnExit: 1
+  finalLevelNumber: 30
+  gameEndSceneName: GameEndScene
 --- !u!61 &1493235427448757735
 BoxCollider2D:
   m_ObjectHideFlags: 0
