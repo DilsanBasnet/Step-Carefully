@@ -1226,6 +1226,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ReturnToMainMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 2645314283840269018, guid: 7a3164923f6c936459b9dfebbe3d8427, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2847125002785357581, guid: 7a3164923f6c936459b9dfebbe3d8427, type: 3}
       propertyPath: m_Pivot.x
       value: 0

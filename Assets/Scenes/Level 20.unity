@@ -2884,6 +2884,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4744461891656863415, guid: 7a3164923f6c936459b9dfebbe3d8427, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4744461891656863415, guid: 7a3164923f6c936459b9dfebbe3d8427, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.86463225
+      objectReference: {fileID: 0}
+    - target: {fileID: 4744461891656863415, guid: 7a3164923f6c936459b9dfebbe3d8427, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4744461891656863415, guid: 7a3164923f6c936459b9dfebbe3d8427, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4278246655
+      objectReference: {fileID: 0}
     - target: {fileID: 6083349824034750963, guid: 7a3164923f6c936459b9dfebbe3d8427, type: 3}
       propertyPath: m_Name
       value: Pause&ResumeCanva 1
