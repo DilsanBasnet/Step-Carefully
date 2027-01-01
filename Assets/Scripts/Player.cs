@@ -26,6 +26,12 @@ public float maxfall = -24f;
    private bool onGround;
    private bool jumpHeld;
 
+   private bool touchLeftHeld;
+   private bool touchRightHeld;
+   private bool touchJumpHeld;
+   private bool touchJumpQueued;
+
+
    private InverseControls inverseControls;
 
 
@@ -41,27 +47,73 @@ public float maxfall = -24f;
          audioSource = GetComponent<AudioSource>();
          if(audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
          audioSource.playOnAwake = false;
+         audioSource.spatialBlend = 0f;
 
         if(sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
         if(anim == null) anim = GetComponentInChildren<Animator>();
     }
+
+    public void LeftButtonDown()
+    {
+        touchLeftHeld = true;
+        if(inverseControls != null) inverseControls.SetTouchLeft(true);
+    }
+    public void LeftButtonUp()
+    {
+        touchLeftHeld = false;
+        if(inverseControls != null) inverseControls.SetTouchLeft(false);
+    }
+
+    public void RightButtonDown()
+    {
+        touchRightHeld = true;
+        if(inverseControls != null) inverseControls.SetTouchRight(true);
+    }
+    public void RightButtonUp()
+    {
+        touchRightHeld = false;
+        if(inverseControls != null) inverseControls.SetTouchRight(false);
+    }
+    public void JumpButtonDown()
+    {
+        if(!touchJumpHeld)
+          touchJumpQueued = true;
+        touchJumpHeld = true;
+
+    }
+    public void JumpButtonUp()
+    {
+        touchJumpHeld = false;
+    }
     void Update()
     {
-        moveX = inverseControls != null ? inverseControls.GetHorizontalInput() : Input.GetAxisRaw("Horizontal");
+        if(inverseControls != null)
+        {
+            moveX = inverseControls.GetHorizontalInput();
+        }
+        else
+        {
+            float touchAxis = (touchRightHeld ? 1f : 0f) - (touchLeftHeld ? 1f : 0f);
+            moveX = Mathf.Abs(touchAxis) > 0.01f ? touchAxis : Input.GetAxisRaw("Horizontal");
+        }
 
       if(reverse) 
          moveX = -moveX;
 
       if(groundCheck != null) 
         onGround = Physics2D.OverlapCircle(groundCheck.position, checkRadius, groundLayer);
-        
-        bool jumpPressed = Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
-    jumpHeld = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
 
+    bool KeyJumpPressed = Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
+    bool KeyJumpHeld = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
+
+    bool jumpPressed = KeyJumpPressed || touchJumpQueued;
+    jumpHeld = KeyJumpHeld || touchJumpHeld;
+    
     if(jumpPressed && onGround)
         {
             Jump();
         }
+        touchJumpQueued = false;
 
         FlipSprite();
         UpdateAnim();

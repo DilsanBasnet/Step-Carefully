@@ -22,6 +22,9 @@ public class InverseControls : MonoBehaviour
     private Vector3 appliedShakeOffset;
     private Coroutine shakeRoutine;
 
+    private bool touchLeftHeld;
+    private bool touchRightHeld;
+
     public bool IsInverted => enabled && (forceInvert || activeZoneCount > 0);
 
     private void Awake()
@@ -46,6 +49,8 @@ public class InverseControls : MonoBehaviour
         forceInvert = false;
         smoothedInput = 0f;
         inputVelocity = 0f;
+        touchLeftHeld = false;
+        touchRightHeld = false;
         ClearShakeOffset();
         
     }
@@ -54,6 +59,9 @@ public class InverseControls : MonoBehaviour
     {
         ClearShakeOffset();
     }
+
+    public void SetTouchLeft(bool held) => touchLeftHeld = held;
+    public void SetTouchRight(bool held) => touchRightHeld = held;
 
     public void SetForceInvert(bool inverted)
     {
@@ -83,6 +91,11 @@ public class InverseControls : MonoBehaviour
     public float GetHorizontalInput()
     {
         float raw = Input.GetAxisRaw("Horizontal");
+
+        float touchAxis = (touchRightHeld ? 1f : 0f) - (touchLeftHeld ? 1f : 0f);
+        if(Mathf.Abs(touchAxis) > 0.01)
+          raw = touchAxis;
+
         float target = IsInverted ? - raw : raw;
 
         if(inputSmoothTime > 0f)
